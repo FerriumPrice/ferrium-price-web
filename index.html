@@ -529,7 +529,7 @@ function esHistorico(valor) {
     String(valor).toLowerCase() === "true";
 }
 
-// Convierte precios como 62,31 o 1.299,99 en números.
+// Convierte precios españoles a números.
 function numeroPrecio(valor) {
   if (valor === null || valor === undefined || valor === "") {
     return null;
@@ -569,8 +569,14 @@ function tarjeta(oferta) {
   const actual = numeroPrecio(oferta.precio);
   const anterior = numeroPrecio(oferta.precio_original);
 
+  // CORRECCIÓN: acepta descuentos positivos y negativos.
   let descuento = numeroPrecio(oferta.descuento);
 
+  descuento = descuento === null
+    ? null
+    : Math.abs(descuento);
+
+  // Si no viene el descuento, lo calculamos.
   if (descuento === null && anterior > 0 && actual >= 0) {
     descuento = Math.round(
       ((anterior - actual) / anterior) * 100
