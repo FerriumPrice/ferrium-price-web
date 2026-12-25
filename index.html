@@ -1,36 +1,44 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090909">
-<meta name="description" content="Ferrium Price: ofertas seleccionadas y descuentos para ahorrar de verdad.">
+<meta name="theme-color" content="#f1f2f4">
+<meta name="description" content="Ferrium Price: cazamos oportunidades y descuentos para ahorrar de verdad.">
 <title>Ferrium Price | Cazamos oportunidades</title>
 
 <style>
 :root {
-  --bg:#090909;
-  --panel:#141414;
+  --bg:#f1f2f4;
+  --panel:#ffffff;
+  --dark:#24262a;
   --yellow:#ffd400;
-  --red:#ed2929;
-  --white:#fff;
-  --muted:#aaa;
-  --line:#292929;
+  --red:#e52424;
+  --text:#202124;
+  --muted:#70757d;
+  --line:#e1e3e7;
 }
 
-* {box-sizing:border-box}
+* {
+  box-sizing:border-box;
+}
 
-html {scroll-behavior:smooth}
+html {
+  scroll-behavior:smooth;
+}
 
 body {
   margin:0;
   background:var(--bg);
-  color:var(--white);
+  color:var(--text);
   font:16px/1.5 Arial,Helvetica,sans-serif;
 }
 
-a {color:inherit;text-decoration:none}
+a {
+  color:inherit;
+  text-decoration:none;
+}
 
 .wrap {
   width:min(1120px,calc(100% - 32px));
@@ -40,8 +48,9 @@ a {color:inherit;text-decoration:none}
 /* CABECERA */
 
 header {
-  background:#101010;
-  border-bottom:2px solid var(--yellow);
+  background:var(--dark);
+  color:white;
+  border-bottom:4px solid var(--yellow);
 }
 
 .nav {
@@ -50,6 +59,7 @@ header {
   align-items:center;
   justify-content:center;
   text-align:center;
+  padding:12px 0;
 }
 
 .brand {
@@ -64,7 +74,7 @@ header {
 }
 
 .tagline {
-  color:#aaa;
+  color:#c5c7ca;
   font-size:11px;
   letter-spacing:2px;
 }
@@ -74,15 +84,14 @@ header {
 .hero {
   text-align:center;
   padding:48px 15px 42px;
-  background:radial-gradient(ellipse at top,
-    rgba(255,212,0,.09),transparent 70%);
+  background:#ffffff;
   border-bottom:1px solid var(--line);
 }
 
 .eyebrow {
   display:inline-block;
   background:var(--yellow);
-  color:#111;
+  color:#171717;
   padding:7px 16px;
   border-radius:30px;
   font-size:11px;
@@ -94,14 +103,17 @@ h1 {
   font-size:clamp(34px,6vw,55px);
   line-height:1.1;
   margin:20px 0 12px;
+  font-weight:900;
 }
 
-h1 span {color:var(--yellow)}
+h1 span {
+  color:#d5a900;
+}
 
 .intro {
   max-width:600px;
   margin:0 auto 23px;
-  color:#bbb;
+  color:#666;
   font-size:16px;
 }
 
@@ -125,13 +137,16 @@ h1 span {color:var(--yellow)}
 }
 
 .secondary {
-  border:1px solid #444;
-  background:#1a1a1a;
+  border:1px solid #d5d7da;
+  background:#fff;
+  color:#222;
 }
 
-/* OFERTAS */
+/* SECCIÓN OFERTAS */
 
-.section {padding:40px 0}
+.section {
+  padding:40px 0;
+}
 
 .sectionhead {
   text-align:center;
@@ -141,9 +156,12 @@ h1 span {color:var(--yellow)}
 .sectionhead h2 {
   font-size:28px;
   margin:0;
+  font-weight:900;
 }
 
-.sectionhead h2 span {color:var(--yellow)}
+.sectionhead h2 span {
+  color:#c49c00;
+}
 
 .sectionhead p {
   color:var(--muted);
@@ -160,27 +178,29 @@ h1 span {color:var(--yellow)}
 
 .search-input {
   width:100%;
-  padding:15px 18px;
-  border-radius:10px;
-  border:1px solid #333;
-  background:#171717;
-  color:white;
+  padding:16px 18px;
+  border-radius:12px;
+  border:1px solid #d9dce1;
+  background:white;
+  color:#222;
   font-size:15px;
   outline:none;
+  box-shadow:0 2px 8px #00000008;
 }
 
 .search-input:focus {
-  border-color:var(--yellow);
+  border-color:#d2ad00;
+  box-shadow:0 0 0 3px #ffd40030;
 }
 
 .search-info {
   text-align:center;
-  color:#888;
+  color:#777;
   font-size:12px;
   margin-top:8px;
 }
 
-/* GRID */
+/* PRODUCTOS */
 
 .grid {
   display:grid;
@@ -193,28 +213,32 @@ h1 span {color:var(--yellow)}
 
 .card {
   background:var(--panel);
-  border:1px solid #292929;
+  border:1px solid #e5e6e9;
   border-radius:15px;
   overflow:hidden;
   display:flex;
   flex-direction:column;
-  transition:transform .2s,border-color .2s;
+  box-shadow:0 3px 12px #00000009;
+  transition:transform .2s,box-shadow .2s;
 }
 
 .card:hover {
   transform:translateY(-4px);
-  border-color:#555;
+  box-shadow:0 8px 22px #00000012;
 }
+
+/* FOTOGRAFÍA */
 
 .image-area {
   position:relative;
   height:245px;
   padding:12px;
-  background:#fff;
+  background:white;
   display:flex;
   justify-content:center;
   align-items:center;
   overflow:hidden;
+  border-bottom:1px solid #f0f0f0;
 }
 
 .product-image {
@@ -223,19 +247,22 @@ h1 span {color:var(--yellow)}
   object-fit:contain;
 }
 
+/* DESCUENTO ROJO */
+
 .discount-badge {
   position:absolute;
   top:14px;
   right:14px;
   background:var(--red);
   color:white;
-  font-size:23px;
+  font-size:25px;
   font-weight:900;
-  padding:8px 14px;
-  border-radius:8px;
-  box-shadow:0 3px 12px #0004;
-  transform:rotate(2deg);
+  padding:8px 15px;
+  border-radius:9px;
+  box-shadow:0 3px 12px #0003;
 }
+
+/* CONTENIDO */
 
 .card-content {
   padding:17px;
@@ -245,7 +272,7 @@ h1 span {color:var(--yellow)}
 }
 
 .tag {
-  color:var(--yellow);
+  color:#9a7800;
   font-size:10px;
   font-weight:900;
   letter-spacing:1px;
@@ -256,8 +283,11 @@ h1 span {color:var(--yellow)}
   font-size:17px;
   line-height:1.4;
   margin:0 0 13px;
-  color:white;
+  color:#242424;
+  font-weight:700;
 }
+
+/* PRECIOS */
 
 .prices {
   display:flex;
@@ -274,36 +304,42 @@ h1 span {color:var(--yellow)}
 }
 
 .price {
+  display:inline-block;
   background:var(--yellow);
   color:#111;
   font-size:27px;
   font-weight:900;
-  padding:3px 11px;
-  border-radius:7px;
+  padding:4px 12px;
+  border-radius:8px;
 }
 
 .saving {
-  color:#ccc;
+  color:#666;
   font-size:13px;
   margin:2px 0 12px;
 }
 
 .saving strong {
-  color:var(--yellow);
+  color:#198447;
+  font-weight:900;
 }
+
+/* MÍNIMO HISTÓRICO */
 
 .historical {
   display:inline-block;
   width:fit-content;
-  color:#ff7777;
-  background:#321414;
-  border:1px solid #792525;
+  color:#c91f1f;
+  background:#fff0f0;
+  border:1px solid #ffd0d0;
   padding:6px 10px;
   border-radius:6px;
   font-size:11px;
   font-weight:900;
   margin:0 0 13px;
 }
+
+/* BOTÓN AMAZON */
 
 .offer-btn {
   display:block;
@@ -314,7 +350,7 @@ h1 span {color:var(--yellow)}
   text-align:center;
   font-size:14px;
   font-weight:900;
-  border-radius:8px;
+  border-radius:9px;
   transition:background .2s;
 }
 
@@ -322,31 +358,36 @@ h1 span {color:var(--yellow)}
   background:#ffe45c;
 }
 
+/* CARGA Y ERRORES */
+
 .empty,.loading {
   grid-column:1/-1;
   text-align:center;
   padding:35px 20px;
-  border:1px dashed #444;
+  border:1px dashed #c8cbd0;
   border-radius:12px;
-  color:#bbb;
-  background:#141414;
+  color:#666;
+  background:white;
 }
 
 /* TELEGRAM */
 
 .telegram {
   margin:10px 0 50px;
-  padding:30px 20px;
-  border:1px solid #39300d;
-  background:#15130b;
-  border-radius:13px;
+  padding:32px 20px;
+  border:1px solid #eadb8c;
+  background:#fffbea;
+  border-radius:14px;
   text-align:center;
 }
 
-.telegram h2 {margin:0 0 8px}
+.telegram h2 {
+  margin:0 0 8px;
+  color:#222;
+}
 
 .telegram p {
-  color:#bbb;
+  color:#666;
   margin:0 auto 18px;
   max-width:550px;
 }
@@ -354,49 +395,82 @@ h1 span {color:var(--yellow)}
 /* PIE */
 
 footer {
-  border-top:2px solid var(--yellow);
-  background:#111;
+  border-top:4px solid var(--yellow);
+  background:var(--dark);
   text-align:center;
-  padding:25px 10px;
-  color:#888;
+  padding:27px 10px;
+  color:#bbb;
   font-size:12px;
 }
 
 footer strong {
-  font-size:18px;
+  font-size:19px;
   color:white;
 }
 
-footer strong span {color:var(--yellow)}
-
-footer p {margin:8px 0}
-
-/* RESPONSIVE */
-
-@media(max-width:900px) {
-  .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+footer strong span {
+  color:var(--yellow);
 }
 
+footer p {
+  margin:8px 0;
+}
+
+/* TABLET */
+
+@media(max-width:900px) {
+  .grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+/* MÓVIL */
+
 @media(max-width:580px) {
-  .wrap {width:calc(100% - 24px)}
+  .wrap {
+    width:calc(100% - 24px);
+  }
 
-  .grid {grid-template-columns:1fr;gap:15px}
+  .grid {
+    grid-template-columns:1fr;
+    gap:16px;
+  }
 
-  .hero {padding:38px 10px 32px}
+  .hero {
+    padding:38px 10px 32px;
+  }
 
-  .brand {font-size:27px}
+  .brand {
+    font-size:27px;
+  }
 
-  .image-area {height:260px}
+  .image-area {
+    height:280px;
+  }
 
-  .card-content {padding:16px}
+  .card-content {
+    padding:18px;
+  }
 
-  .card h3 {font-size:18px}
+  .card h3 {
+    font-size:18px;
+  }
 
-  .price {font-size:29px}
+  .price {
+    font-size:29px;
+  }
 
-  .discount-badge {font-size:23px}
+  .discount-badge {
+    font-size:25px;
+  }
 
-  .section {padding:30px 0}
+  .section {
+    padding:30px 0;
+  }
+
+  .offer-btn {
+    padding:16px 10px;
+  }
 }
 </style>
 </head>
@@ -416,6 +490,7 @@ footer p {margin:8px 0}
 
 <section class="hero">
   <div class="wrap">
+
     <div class="eyebrow">OFERTAS SELECCIONADAS</div>
 
     <h1>
@@ -431,7 +506,8 @@ footer p {margin:8px 0}
     <div class="actions">
       <a class="btn primary"
          href="https://t.me/chollosferriumprice"
-         target="_blank" rel="noopener">
+         target="_blank"
+         rel="noopener">
         VER OFERTAS EN TELEGRAM ↗
       </a>
 
@@ -439,6 +515,7 @@ footer p {margin:8px 0}
         EXPLORAR CHOLLOS
       </a>
     </div>
+
   </div>
 </section>
 
@@ -446,7 +523,9 @@ footer p {margin:8px 0}
 
   <div class="sectionhead">
     <h2>ÚLTIMOS <span>CHOLLOS</span></h2>
-    <p>Ofertas publicadas automáticamente desde Ferrium Price.</p>
+    <p>
+      Ofertas publicadas automáticamente desde Ferrium Price.
+    </p>
   </div>
 
   <div class="search-area">
@@ -456,29 +535,37 @@ footer p {margin:8px 0}
       type="search"
       placeholder="🔎 Buscar productos, marcas u ofertas..."
       aria-label="Buscar ofertas">
+
     <div class="search-info" id="search-info">
       Cargando ofertas...
     </div>
   </div>
 
   <div class="grid" id="ofertas-grid" aria-live="polite">
-    <div class="loading">Cargando las últimas ofertas...</div>
+    <div class="loading">
+      Cargando las últimas ofertas...
+    </div>
   </div>
 
 </section>
 
 <section class="wrap">
   <div class="telegram">
+
     <h2>ÚNETE A FERRIUM PRICE</h2>
+
     <p>
       Recibe las ofertas en nuestro canal y no te pierdas
       las próximas oportunidades.
     </p>
+
     <a class="btn primary"
        href="https://t.me/chollosferriumprice"
-       target="_blank" rel="noopener">
+       target="_blank"
+       rel="noopener">
       ENTRAR AL CANAL DE TELEGRAM ↗
     </a>
+
   </div>
 </section>
 
@@ -486,6 +573,7 @@ footer p {margin:8px 0}
 
 <footer>
   <div class="wrap">
+
     <strong>FERRIUM <span>PRICE</span></strong>
 
     <p>Ofertas seleccionadas para ahorrar de verdad.</p>
@@ -500,6 +588,7 @@ footer p {margin:8px 0}
       Los precios y la disponibilidad pueden cambiar.
       Comprueba siempre las condiciones en la tienda.
     </p>
+
   </div>
 </footer>
 
@@ -513,6 +602,8 @@ const searchInfo = document.getElementById("search-info");
 
 let todasLasOfertas = [];
 
+/* SEGURIDAD DE TEXTO */
+
 function escapar(valor) {
   return String(valor ?? "").replace(/[&<>"']/g, c => ({
     "&":"&amp;",
@@ -523,28 +614,54 @@ function escapar(valor) {
   })[c]);
 }
 
+/* MÍNIMO HISTÓRICO */
+
 function esHistorico(valor) {
   return valor === true ||
     valor === 1 ||
     String(valor).toLowerCase() === "true";
 }
 
-// Convierte precios españoles a números.
+/* CONVERSIÓN DE PRECIOS */
+
 function numeroPrecio(valor) {
   if (valor === null || valor === undefined || valor === "") {
     return null;
   }
 
-  let limpio = String(valor)
-    .replace(/[^\d,.-]/g, "");
+  if (typeof valor === "number") {
+    return Number.isFinite(valor) ? valor : null;
+  }
 
-  if (limpio.includes(",")) {
-    limpio = limpio.replace(/\./g, "").replace(",", ".");
+  let limpio = String(valor).replace(/[^\d,.-]/g, "");
+
+  if (!limpio) return null;
+
+  const coma = limpio.lastIndexOf(",");
+  const punto = limpio.lastIndexOf(".");
+
+  if (coma !== -1 && punto !== -1) {
+    if (coma > punto) {
+      limpio = limpio.replace(/\./g, "").replace(",", ".");
+    } else {
+      limpio = limpio.replace(/,/g, "");
+    }
+  } else if (coma !== -1) {
+    limpio = limpio.replace(",", ".");
+  } else if (punto !== -1) {
+    const decimales = limpio.length - punto - 1;
+
+    if (decimales === 3) {
+      limpio = limpio.replace(/\./g, "");
+    }
   }
 
   const numero = Number(limpio);
+
   return Number.isFinite(numero) ? numero : null;
 }
+
+/* FORMATO EUROPEO */
 
 function dinero(valor) {
   return valor.toLocaleString("es-ES", {
@@ -553,15 +670,18 @@ function dinero(valor) {
   }) + " €";
 }
 
+/* CREAR TARJETA */
+
 function tarjeta(oferta) {
 
   const titulo = escapar(
     oferta.titulo || "Oferta Ferrium Price"
   );
 
-  const enlace = /^https:\/\//i.test(oferta.enlace || "")
-    ? escapar(oferta.enlace)
-    : "#";
+  const enlace =
+    /^https:\/\//i.test(oferta.enlace || "")
+      ? escapar(oferta.enlace)
+      : "#";
 
   const imagenValida =
     /^https?:\/\//i.test(oferta.imagen || "");
@@ -569,61 +689,92 @@ function tarjeta(oferta) {
   const actual = numeroPrecio(oferta.precio);
   const anterior = numeroPrecio(oferta.precio_original);
 
-  // CORRECCIÓN: acepta descuentos positivos y negativos.
+  // Acepta descuentos positivos y negativos.
   let descuento = numeroPrecio(oferta.descuento);
 
   descuento = descuento === null
     ? null
     : Math.abs(descuento);
 
-  // Si no viene el descuento, lo calculamos.
-  if (descuento === null && anterior > 0 && actual >= 0) {
+  // Calcula el descuento si no viene en la API.
+  if (
+    descuento === null &&
+    anterior !== null &&
+    anterior > 0 &&
+    actual !== null &&
+    actual >= 0
+  ) {
     descuento = Math.round(
       ((anterior - actual) / anterior) * 100
     );
   }
 
-  const ahorro = anterior !== null && actual !== null
-    ? anterior - actual
-    : null;
+  // Evita mostrar descuentos que no sean reales.
+  if (descuento !== null && descuento <= 0) {
+    descuento = null;
+  }
+
+  const ahorro =
+    anterior !== null && actual !== null
+      ? anterior - actual
+      : null;
+
+  /* FOTOGRAFÍA Y DESCUENTO */
 
   const imagen = imagenValida
     ? `<div class="image-area">
+
          <img class="product-image"
               src="${escapar(oferta.imagen)}"
               alt="${titulo}"
               loading="lazy">
-         ${descuento > 0
+
+         ${descuento !== null
            ? `<div class="discount-badge">-${Math.round(descuento)}%</div>`
            : ""}
+
        </div>`
     : "";
+
+  /* PRECIOS */
 
   const precios = `
     <div class="prices">
+
       ${anterior !== null && anterior > 0
         ? `<span class="old-price">${dinero(anterior)}</span>`
         : ""}
+
       ${actual !== null
         ? `<span class="price">${dinero(actual)}</span>`
         : ""}
+
     </div>`;
 
-  const ahorroHtml = ahorro !== null && ahorro > 0
-    ? `<div class="saving">
-         Te ahorras <strong>${dinero(ahorro)}</strong>
-       </div>`
-    : "";
+  /* AHORRO */
+
+  const ahorroHtml =
+    ahorro !== null && ahorro > 0
+      ? `<div class="saving">
+           Te ahorras <strong>${dinero(ahorro)}</strong>
+         </div>`
+      : "";
+
+  /* MÍNIMO HISTÓRICO */
 
   const historico = esHistorico(oferta.historico)
     ? `<div class="historical">🚨 MÍNIMO HISTÓRICO</div>`
     : "";
 
+  /* TARJETA FINAL */
+
   return `
     <article class="card">
+
       ${imagen}
 
       <div class="card-content">
+
         <div class="tag">FERRIUM PRICE · OFERTA</div>
 
         <h3>${titulo}</h3>
@@ -640,41 +791,54 @@ function tarjeta(oferta) {
            rel="sponsored nofollow noopener">
           VER OFERTA EN AMAZON ↗
         </a>
+
       </div>
+
     </article>`;
 }
 
+/* BUSCADOR */
+
 function pintarOfertas() {
+
   const busqueda = buscador.value
     .trim()
     .toLowerCase();
 
   const filtradas = todasLasOfertas.filter(oferta => {
+
     const texto = (
       (oferta.titulo || "") + " " +
       (oferta.descripcion || "")
     ).toLowerCase();
 
     return texto.includes(busqueda);
+
   });
 
   searchInfo.textContent =
     filtradas.length + " ofertas disponibles";
 
   if (!filtradas.length) {
+
     grid.innerHTML = `
       <div class="empty">
         No encontramos ofertas con esa búsqueda.
         Prueba con otra marca o producto.
       </div>`;
+
     return;
   }
 
   grid.innerHTML = filtradas.map(tarjeta).join("");
 }
 
+/* CARGAR OFERTAS */
+
 async function cargarOfertas() {
+
   try {
+
     const respuesta = await fetch(API_URL, {
       cache:"no-store"
     });
@@ -692,9 +856,11 @@ async function cargarOfertas() {
     pintarOfertas();
 
   } catch(error) {
+
     console.error("FERRIUM_WEB_CARGA_ERROR", error);
 
-    searchInfo.textContent = "No se pudieron actualizar las ofertas";
+    searchInfo.textContent =
+      "No se pudieron actualizar las ofertas";
 
     grid.innerHTML = `
       <div class="empty">
@@ -704,12 +870,15 @@ async function cargarOfertas() {
   }
 }
 
+/* EVENTOS */
+
 buscador.addEventListener("input", pintarOfertas);
 
 cargarOfertas();
 
 // Actualización automática cada cinco minutos.
 setInterval(cargarOfertas, 5 * 60 * 1000);
+
 </script>
 
 </body>
