@@ -546,6 +546,15 @@ const toNum = v => {
   return Number.isFinite(n) ? n : 0;
 };
 
+const toTs = v => {
+  if (!v) return 0;
+  if (typeof v === "number") return v > 1e12 ? v : v * 1000;
+  const n = Number(v);
+  if (Number.isFinite(n) && n > 0) return n > 1e12 ? n : n * 1000;
+  const p = Date.parse(String(v));
+  return Number.isFinite(p) ? p : 0;
+};
+
 const fmtEur = v => new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(v);
 
 const CAT_RULES = [
@@ -641,7 +650,7 @@ function addTag(url) {
   } catch { return "https://www.amazon.es/"; }
 }
 
-function prep(o) {
+function prep(o, idx = 0) {
   const catApi = pick(o, ["categoria", "categoría", "category", "subcategoria", "subcategoría", "departamento", "seccion", "sección", "tags"]);
   const titulo = limpiarTexto(pick(o, ["titulo", "title", "nombre", "name"])) || "Oferta en Amazon";
   const descripcion = limpiarTexto(pick(o, ["descripcion", "description", "subtitulo", "resumen"]));
@@ -669,11 +678,16 @@ function prep(o) {
   const historico = /hist[óo]rico|m[íi]nimo/.test(meta);
   const categoria = catFromText(`${titulo} ${descripcion}`, catApi);
 
+  const fechaRaw = pick(o, ["fecha", "fecha_publicacion", "published_at", "publishedAt", "created_at", "createdAt", "timestamp", "ts", "updated_at"]);
+  const _ts = toTs(fechaRaw);
+  const _idNum = toNum(pick(o, ["id", "numero", "seq"]));
+  const _key = (asin ? `asin:${norm(asin)}` : "") || url.split("?")[0] || `${norm(titulo)}|${idx}`;
+
   return {
     titulo, descripcion, imagen, precio, precioAnt, ahorro,
     dto: Math.round(dto), cupon, url,
-    categoria,
-    historico
+    categoria, historico,
+    _ts, _idNum, _idx: idx, _key
   };
 }
 
@@ -761,16 +775,44 @@ function render() {
 async function fetchFromUrl(url) {
   const ctrl = new AbortController();
   const id = setTimeout(() => ctrl.abort(), 9000);
+  const sep = url.includes("?") ? "&" : "?";
+  const bustUrl = `${url}${sep}_t=${Date.now()}`;
   try {
-    const r = await fetch(url, { cache: "no-store", signal: ctrl.signal });
+    const r = await fetch(bustUrl, {
+      cache: "no-store",
+      headers: { "Cache-Control": "no-cache" },
+      signal: ctrl.signal
+    });
     if (!r.ok) throw new Error(`HTTP ${r.status} en ${url}`);
     const d = await r.json();
-    const raw = Array.isArray(d) ? d : (d.ofertas || d.offers || d.items || []);
+    const raw = Array.isArray(d) ? d : (d.ofertas || d.offers || d.items || d.data || []);
     if (!Array.isArray(raw)) throw new Error(`JSON sin lista en ${url}`);
     return raw;
   } finally {
     clearTimeout(id);
   }
+}
+
+function normalizarYOrdenar(raw) {
+  const map = new Map();
+  raw.forEach((item, i) => {
+    const p = prep(item, i);
+    const prev = map.get(p._key);
+    if (!prev || (p._ts || 0) >= (prev._ts || 0)) {
+      map.set(p._key, p);
+    }
+  });
+
+  const arr = [...map.values()];
+  const tieneFechas = arr.some(x => x._ts > 0);
+  const tieneIds = arr.some(x => x._idNum > 0);
+
+  if (tieneFechas) {
+    arr.sort((a, b) => (b._ts - a._ts) || (a._idx - b._idx));
+  } else if (tieneIds) {
+    arr.sort((a, b) => (b._idNum - a._idNum) || (a._idx - b._idx));
+  }
+  return arr;
 }
 
 async function loadDeals() {
@@ -781,7 +823,7 @@ async function loadDeals() {
   for (const url of API_URLS) {
     try {
       const raw = await fetchFromUrl(url);
-      ofertas = raw.map(prep);
+      ofertas = normalizarYOrdenar(raw);
       lastError = "";
       renderCats();
       render();
@@ -824,7 +866,7 @@ document.querySelectorAll(".chip").forEach(b => {
 
 function startPolling() {
   clearInterval(timer);
-  timer = setInterval(loadDeals, 5 * 60 * 1000);
+  timer = setInterval(loadDeals, 60 * 1000);
 }
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) clearInterval(timer);
