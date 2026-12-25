@@ -496,7 +496,12 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
 }[c]));
 
 const pick = (o, keys) => {
-  for (const k of keys) if (o && o[k] !== undefined && o[k] !== null && o[k] !== "") return o[k];
+  for (const k of keys) {
+    if (o && o[k] !== undefined && o[k] !== null && o[k] !== "") {
+      if (Array.isArray(o[k])) return o[k].join(" ");
+      return o[k];
+    }
+  }
   return "";
 };
 
@@ -513,17 +518,19 @@ const toNum = v => {
 
 const fmtEur = v => new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(v);
 
+const esTiendaGenerica = v => /^(amazon(\.es|\.com)?|tienda|general|sin categor[íi]a|ofertas|chollos|varios)$/i.test(String(v || "").trim());
+
 const catFromText = (txt, apiCat = "") => {
   const raw = String(apiCat || "").trim();
-  if (raw && !/general|sin categor[íi]a|ofertas/i.test(raw)) return raw;
+  if (raw && !esTiendaGenerica(raw)) return raw;
 
   const t = String(txt || "").toLowerCase();
-  if (/\b(loción|locion|sérum|serum|crema|ácido hialurónico|acido hialuronico|cosmética|cosmetica|maquillaje|perfume|champú|champu|limpiador|facial|piel|anua|spf|protector solar)\b/.test(t)) return "Belleza";
-  if (/\b(cafetera|freidora|cocina|olla|sartén|sarten|aspirador|plancha|hogar|tazas|jarra|colchón|colchon|almohada)\b/.test(t)) return "Hogar y cocina";
+  if (/\b(loción|locion|sérum|serum|crema|ácido hialurónico|acido hialuronico|cosmética|cosmetica|maquillaje|perfume|champú|champu|limpiador|facial|piel|anua|spf|protector solar|hidratante|base de maquillaje)\b/.test(t)) return "Belleza";
+  if (/\b(cafetera|freidora|cocina|olla|sartén|sarten|aspirador|plancha|hogar|tazas|jarra|colchón|colchon|almohada|árbol|arbol|puzzle|puzle|luz nocturna)\b/.test(t)) return "Hogar y cocina";
   if (/\b(móvil|movil|smartphone|tablet|portátil|portatil|ordenador|pc|monitor|auriculares|bluetooth|wifi|proyector|ssd|usb|cargador|tv|televisor)\b/.test(t)) return "Tecnología";
-  if (/\b(juguete|puzzle|puzle|lego|juego|figura|muñeca|construcción|construccion)\b/.test(t)) return "Juguetes";
-  if (/\b(deporte|fitness|bicicleta|gimnasio|running|pádel|padel|zapatillas|camiseta|jeans|vaqueros)\b/.test(t)) return "Moda y deporte";
-  return "Ofertas";
+  if (/\b(juguete|lego|juego|figura|muñeca|construcción|construccion)\b/.test(t)) return "Juguetes";
+  if (/\b(deporte|fitness|bicicleta|gimnasio|running|pádel|padel|zapatillas|camiseta|jeans|vaqueros|nivea)\b/.test(t)) return "Moda y deporte";
+  return "Hogar y ofertas";
 };
 
 function limpiarTexto(txt) {
@@ -543,7 +550,7 @@ function addTag(url) {
 }
 
 function prep(o) {
-  const catApi = pick(o, ["categoria", "categoría", "category", "departamento", "seccion", "sección"]);
+  const catApi = pick(o, ["categoria", "categoría", "category", "subcategoria", "subcategoría", "departamento", "seccion", "sección", "tags"]);
   const titulo = limpiarTexto(pick(o, ["titulo", "title", "nombre", "name"])) || "Oferta en Amazon";
   const descripcion = limpiarTexto(pick(o, ["descripcion", "description", "subtitulo", "resumen"]));
   const imagen = pick(o, ["imagen", "image", "img"]);
@@ -569,10 +576,12 @@ function prep(o) {
   const meta = [titulo, descripcion, o.etiqueta, o.tipo, o.badge].join(" ").toLowerCase();
   const historico = /hist[óo]rico|m[íi]nimo/.test(meta);
 
+  const categoria = catFromText(`${titulo} ${descripcion}`, catApi);
+
   return {
     titulo, descripcion, imagen, precio, precioAnt, ahorro,
     dto: Math.round(dto), cupon, url,
-    categoria: catFromText(`${titulo} ${descripcion}`, catApi),
+    categoria,
     historico
   };
 }
