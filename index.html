@@ -360,7 +360,7 @@
       <div id="alertaTexto"></div>
       <div class="alert-actions">
         <button class="btn btn-ghost" id="btnReintentar" type="button">Reintentar ahora</button>
-        <a class="btn btn-ghost" href="https://ferrium-price-web.ferriumprice.workers.dev/" target="_blank" rel="noopener noreferrer">Abrir Worker en pestaña</a>
+        <a class="btn btn-ghost" href="https://ferrium-ofertas-api.ferriumprice.workers.dev/" target="_blank" rel="noopener noreferrer">Abrir API en pestaña</a>
       </div>
     </div>
 
@@ -389,19 +389,16 @@
   </div>
 
   <footer>
-    <div>Ferrium Price · Conector API: <code>https://ferrium-price-web.ferriumprice.workers.dev/</code></div>
+    <div>Ferrium Price · Conector API: <code>https://ferrium-ofertas-api.ferriumprice.workers.dev/</code></div>
     <div id="diagnosticoPie">Estado: esperando respuesta</div>
   </footer>
 
   <script>
     const CONFIG = {
-      API_URL: "https://ferrium-price-web.ferriumprice.workers.dev/",
+      API_URL: "https://ferrium-ofertas-api.ferriumprice.workers.dev/",
       TIMEOUT_MS: 12000,
       PAGE_SIZE: 24,
-      FALLBACK_ENDPOINTS: [
-        "https://ferrium-price-web.ferriumprice.workers.dev/ofertas",
-        "https://ferrium-price-web.ferriumprice.workers.dev/api/ofertas"
-      ]
+      FALLBACK_ENDPOINTS: []
     };
 
     const state = {
@@ -644,13 +641,13 @@
           state.rawItems = list;
           rebuildCategories(list);
           hideAlert();
-          setApiStatus("ok", "Worker OK");
+          setApiStatus("ok", "API OK");
           els.ultimaSync.textContent = "Última actualización: " + new Date().toLocaleTimeString("es-ES");
           els.diagnosticoPie.textContent = `Conectado a ${url} (${list.length} registros)`;
           applyFilters();
 
           if (list.length === 0) {
-            showAlert("info", `El Worker <code>${escapeHtml(url)}</code> respondió bien (200), pero devolvió 0 ofertas.`);
+            showAlert("info", `El API <code>${escapeHtml(url)}</code> respondió bien (200), pero devolvió 0 ofertas.`);
           }
 
           state.loading = false;
@@ -672,7 +669,7 @@
         `<strong>No se pudieron cargar las ofertas.</strong><br>` +
         `Endpoint probado: <code>${escapeHtml(lastError.url)}</code><br>` +
         `Motivo: <code>${escapeHtml(lastError.message)}</code><br>` +
-        `Si ves <em>Failed to fetch</em> o bloqueo CORS, el Worker no está respondiendo con <code>Access-Control-Allow-Origin</code> o está caído.`
+        `Si ves <em>Failed to fetch</em> o bloqueo CORS, el API no está respondiendo con <code>Access-Control-Allow-Origin</code> o está caído.`
       );
 
       state.loading = false;
