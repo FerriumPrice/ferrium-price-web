@@ -372,6 +372,27 @@ main {
   margin: -2px auto 0;
 }
 
+.error-box {
+  grid-column: 1 / -1;
+  background: var(--white) !important;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.error-box code {
+  display: inline-block;
+  margin-top: 8px;
+  background: #f1f5f9;
+  color: var(--navy);
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  word-break: break-all;
+}
+
 .skeleton {
   height: 490px;
   border-radius: 20px;
@@ -477,13 +498,16 @@ footer {
 <div id="toast" class="toast">Cupón copiado</div>
 
 <script>
-const API_URL = "https://ferrium-ofertas-api.ferriumprice.workers.dev/ofertas";
-  ";
+const API_URLS = [
+  "https://ferrium-ofertas-api.ferriumprice.workers.dev/ofertas",
+  "https://ferrium-ofertas-api.pablo-ferrer-corral.workers.dev/ofertas"
+];
 const AMAZON_TAG = "ferrium.price-21";
 
 let ofertas = [];
 let filtro = "todos";
 let timer = null;
+let lastError = "";
 
 const grid = document.getElementById("offersGrid");
 const searchInput = document.getElementById("searchInput");
@@ -718,27 +742,60 @@ function render() {
   });
 
   offerCount.textContent = `${list.length} ${list.length === 1 ? "oferta" : "ofertas"}`;
+
+  if (!ofertas.length && lastError) {
+    grid.innerHTML = `
+      <div class="error-box">
+        <strong>No se pudieron cargar las ofertas.</strong><br>
+        Revisa si el Worker del API está activo o permite CORS.<br>
+        <code>${esc(lastError)}</code>
+      </div>`;
+    return;
+  }
+
   grid.innerHTML = list.length
     ? list.map(cardHTML).join("")
-    : `<div style="grid-column:1/-1;background:#fff;border:1px solid #dbe2ea;border-radius:18px;padding:30px;text-align:center;color:#5b687b">No hay ofertas con ese filtro.</div>`;
+    : `<div class="error-box">No hay ofertas con ese filtro.</div>`;
+}
+
+async function fetchFromUrl(url) {
+  const ctrl = new AbortController();
+  const id = setTimeout(() => ctrl.abort(), 9000);
+  try {
+    const r = await fetch(url, { cache: "no-store", signal: ctrl.signal });
+    if (!r.ok) throw new Error(`HTTP ${r.status} en ${url}`);
+    const d = await r.json();
+    const raw = Array.isArray(d) ? d : (d.ofertas || d.offers || d.items || []);
+    if (!Array.isArray(raw)) throw new Error(`JSON sin lista en ${url}`);
+    return raw;
+  } finally {
+    clearTimeout(id);
+  }
 }
 
 async function loadDeals() {
   statusLine.textContent = "Actualizando ofertas...";
   if (!ofertas.length) grid.innerHTML = Array.from({ length: 4 }, () => '<div class="skeleton"></div>').join("");
 
-  try {
-    const r = await fetch(API_URL, { cache: "no-store" });
-    if (!r.ok) throw new Error(r.status);
-    const d = await r.json();
-    const raw = Array.isArray(d) ? d : (d.ofertas || d.offers || []);
-    ofertas = raw.map(prep);
-    renderCats();
-    render();
-    statusLine.textContent = `Actualizado · ${new Date().toLocaleTimeString("es-ES", { hour:"2-digit", minute:"2-digit" })}`;
-  } catch {
-    statusLine.textContent = ofertas.length ? "Sin conexión · Mostrando últimas cargadas" : "No se pudieron cargar las ofertas.";
+  const errores = [];
+  for (const url of API_URLS) {
+    try {
+      const raw = await fetchFromUrl(url);
+      ofertas = raw.map(prep);
+      lastError = "";
+      renderCats();
+      render();
+      const host = new URL(url).hostname.split(".")[0];
+      statusLine.textContent = `Actualizado (${host}) · ${new Date().toLocaleTimeString("es-ES", { hour:"2-digit", minute:"2-digit" })}`;
+      return;
+    } catch (err) {
+      errores.push(err?.message || String(err));
+    }
   }
+
+  lastError = errores.join(" | ");
+  statusLine.textContent = ofertas.length ? "Sin conexión · Mostrando últimas cargadas" : "Error al cargar ofertas";
+  render();
 }
 
 grid.addEventListener("click", e => {
