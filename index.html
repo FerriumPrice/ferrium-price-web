@@ -495,6 +495,11 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
 }[c]));
 
+const norm = s => String(s || "")
+  .toLowerCase()
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "");
+
 const pick = (o, keys) => {
   for (const k of keys) {
     if (o && o[k] !== undefined && o[k] !== null && o[k] !== "") {
@@ -518,20 +523,82 @@ const toNum = v => {
 
 const fmtEur = v => new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(v);
 
-const esTiendaGenerica = v => /^(amazon(\.es|\.com)?|tienda|general|sin categor[íi]a|ofertas|chollos|varios)$/i.test(String(v || "").trim());
+const CAT_RULES = [
+  {
+    cat: "Belleza y cuidado personal",
+    peso: 2,
+    re: /\b(serum|crema|locion|acido hialuronico|cosmetica|maquillaje|perfume|champu|gel de bano|desodorante|limpiador facial|contorno de ojos|protector solar|spf|hidratante|mascarilla facial|anua|nivea|loreal|cerave|neutrogena)\b/g
+  },
+  {
+    cat: "Hogar y cocina",
+    peso: 2,
+    re: /\b(cafetera|freidora|airfryer|olla|sarten|aspirador|robot aspirador|plancha de vapor|tostadora|batidora|hervidor|juego de sartenes|sabanas|edredon|colchon|almohada|arbol de navidad|decoracion navidena)\b/g
+  },
+  {
+    cat: "Tecnología",
+    peso: 2,
+    re: /\b(smartphone|movil|tablet|ipad|portatil|ordenador|monitor|auriculares|tws|bluetooth|router|wifi|proyector|ssd|nvme|pendrive|cargador usb|powerbank|teclado mecanico|raton gaming|webcam|smart tv|televisor)\b/g
+  },
+  {
+    cat: "Juguetes",
+    peso: 1,
+    re: /\b(juguete|lego|playmobil|funko|puzzle|puzle|muneca|juego de mesa|construccion infantil|rc|radiocontrol)\b/g
+  },
+  {
+    cat: "Moda y calzado",
+    peso: 1,
+    re: /\b(zapatillas|sneakers|jeans|vaqueros|camiseta|sudadera|chaqueta|abrigo|cazadora|botas|calcetines|ropa interior|bolso|mochila)\b/g
+  },
+  {
+    cat: "Deporte y aire libre",
+    peso: 1,
+    re: /\b(pala de padel|padel|running|fitness|mancuernas|bandas elasticas|bicicleta|patinete|acampar|camping|termos|cantimplora)\b/g
+  }
+];
 
-const catFromText = (txt, apiCat = "") => {
+const CAT_ALIASES = [
+  [/belleza|cosmetic|perfum|cuidado personal|higiene/i, "Belleza y cuidado personal"],
+  [/hogar|cocina|electrodomestic|jardin/i, "Hogar y cocina"],
+  [/tecnolog|informatic|electron|movil|gaming/i, "Tecnología"],
+  [/juguete|infantil|bebe/i, "Juguetes"],
+  [/moda|ropa|calzado|textil/i, "Moda y calzado"],
+  [/deport|fitness|outdoor/i, "Deporte y aire libre"]
+];
+
+function normalizarCategoriaApi(apiCat) {
   const raw = String(apiCat || "").trim();
-  if (raw && !esTiendaGenerica(raw)) return raw;
+  if (!raw) return "";
+  const limpio = norm(raw);
+  if (/^(amazon(\.[a-z]+)?|tienda|general|sin categoria|ofertas|chollos|varios|otros)$/.test(limpio)) {
+    return "";
+  }
+  for (const [re, destino] of CAT_ALIASES) {
+    if (re.test(limpio)) return destino;
+  }
+  return raw;
+}
 
-  const t = String(txt || "").toLowerCase();
-  if (/\b(loción|locion|sérum|serum|crema|ácido hialurónico|acido hialuronico|cosmética|cosmetica|maquillaje|perfume|champú|champu|limpiador|facial|piel|anua|spf|protector solar|hidratante|base de maquillaje)\b/.test(t)) return "Belleza";
-  if (/\b(cafetera|freidora|cocina|olla|sartén|sarten|aspirador|plancha|hogar|tazas|jarra|colchón|colchon|almohada|árbol|arbol|puzzle|puzle|luz nocturna)\b/.test(t)) return "Hogar y cocina";
-  if (/\b(móvil|movil|smartphone|tablet|portátil|portatil|ordenador|pc|monitor|auriculares|bluetooth|wifi|proyector|ssd|usb|cargador|tv|televisor)\b/.test(t)) return "Tecnología";
-  if (/\b(juguete|lego|juego|figura|muñeca|construcción|construccion)\b/.test(t)) return "Juguetes";
-  if (/\b(deporte|fitness|bicicleta|gimnasio|running|pádel|padel|zapatillas|camiseta|jeans|vaqueros|nivea)\b/.test(t)) return "Moda y deporte";
-  return "Hogar y ofertas";
-};
+function catFromText(txt, apiCat = "") {
+  const directa = normalizarCategoriaApi(apiCat);
+  if (directa) return directa;
+
+  const texto = norm(txt)
+    .replace(/suscribete y ahorra|cancela la suscripcion|ver oferta|amazon\.es/g, " ");
+
+  let mejorCat = "Ofertas";
+  let mejorPuntos = 0;
+
+  for (const regla of CAT_RULES) {
+    const matches = texto.match(regla.re);
+    if (!matches) continue;
+    const puntos = matches.length * regla.peso;
+    if (puntos > mejorPuntos) {
+      mejorPuntos = puntos;
+      mejorCat = regla.cat;
+    }
+  }
+  return mejorCat;
+}
 
 function limpiarTexto(txt) {
   return String(txt || "")
@@ -575,7 +642,6 @@ function prep(o) {
 
   const meta = [titulo, descripcion, o.etiqueta, o.tipo, o.badge].join(" ").toLowerCase();
   const historico = /hist[óo]rico|m[íi]nimo/.test(meta);
-
   const categoria = catFromText(`${titulo} ${descripcion}`, catApi);
 
   return {
