@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -20,6 +19,7 @@
   --muted: #78869a;
   --line: #e5eaf1;
   --green: #159b69;
+  --shadow: 0 5px 20px rgba(23,36,59,.07);
 }
 
 * {
@@ -35,7 +35,6 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.5;
 }
 
 a {
@@ -47,1022 +46,844 @@ button, input, select {
   font: inherit;
 }
 
-.wrap {
-  width: min(1180px, calc(100% - 32px));
-  margin: auto;
-}
-
-/* CABECERA */
-
-header {
+.topbar {
   background: var(--white);
   border-bottom: 1px solid var(--line);
-  position: relative;
-  z-index: 5;
+  position: sticky;
+  top: 0;
+  z-index: 20;
 }
 
-.top-notice {
-  background: var(--navy);
-  color: #e4eaf4;
-  text-align: center;
-  padding: 10px 15px;
-  font-size: 12px;
-}
-
-.nav {
-  min-height: 86px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 27px;
-  font-weight: 900;
-  letter-spacing: -1px;
-  color: var(--navy);
-  white-space: nowrap;
-}
-
-.brand-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 15px;
-  background: var(--navy);
-  color: #ffb51b;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 27px;
-}
-
-.brand em {
-  color: #ed9d16;
-  font-style: normal;
-}
-
-.telegram-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  background: var(--blue);
-  color: white;
-  border-radius: 13px;
-  padding: 13px 20px;
-  font-weight: 800;
-  transition: .2s;
-  white-space: nowrap;
-}
-
-.telegram-btn:hover {
-  background: #1688c1;
-  transform: translateY(-2px);
-}
-
-/* BUSCADOR Y FILTROS */
-
-.tools {
-  background: white;
-  border-bottom: 1px solid var(--line);
-  padding: 18px 0 20px;
-}
-
-.search-box {
-  max-width: 760px;
+.topbar-inner {
+  max-width: 1200px;
   margin: auto;
-  position: relative;
+  padding: 14px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
 }
 
-.search-box input {
-  width: 100%;
-  padding: 17px 20px 17px 52px;
-  border: 1px solid transparent;
-  border-radius: 15px;
-  background: #f0f3f8;
-  outline: none;
-  color: var(--navy);
-  font-size: 16px;
-}
-
-.search-box input:focus {
-  border-color: var(--blue);
-  background: white;
-}
-
-.search-icon {
-  position: absolute;
-  left: 19px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 20px;
-  color: var(--muted);
-}
-
-.filters {
+.logo {
   display: flex;
   align-items: center;
-  gap: 10px;
-  overflow-x: auto;
-  padding: 18px 0 8px;
-  scrollbar-width: none;
+  gap: 9px;
+  font-weight: 900;
+  font-size: 21px;
+  color: var(--navy);
+  letter-spacing: -.7px;
 }
 
-.filters::-webkit-scrollbar {
-  display: none;
+.logo-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--yellow);
+  color: var(--navy);
+  font-weight: 900;
 }
 
-.filter {
-  flex-shrink: 0;
-  border: 0;
+.logo span:last-child {
+  color: #e2a900;
+}
+
+.telegram-top {
+  background: #e8f6fd;
+  color: #168bc2;
+  border: 1px solid #d5edf9;
   border-radius: 30px;
-  background: #f0f3f8;
-  color: var(--text);
-  padding: 11px 18px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hero {
+  background: linear-gradient(120deg, #ffffff 0%, #eef5ff 100%);
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-inner {
+  max-width: 1200px;
+  margin: auto;
+  padding: 62px 22px 58px;
+}
+
+.eyebrow {
+  color: #b18a00;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  max-width: 720px;
+  color: var(--navy);
+  font-size: clamp(36px, 6vw, 62px);
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin: 0 0 18px;
+}
+
+.hero h1 span {
+  color: #e2ad00;
+}
+
+.hero p {
+  max-width: 600px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 0 0 25px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 10px;
+  padding: 13px 19px;
+  font-size: 13px;
   font-weight: 800;
   cursor: pointer;
-  transition: .2s;
+  transition: transform .18s, box-shadow .18s;
 }
 
-.filter.active {
-  background: var(--navy);
-  color: white;
-}
-
-.filter:hover {
+.btn:hover {
   transform: translateY(-2px);
+  box-shadow: var(--shadow);
 }
 
-.category-select {
-  width: 100%;
-  padding: 13px 16px;
-  border-radius: 12px;
-  background: #f0f3f8;
-  border: 1px solid #e0e5ed;
-  color: var(--text);
-  outline: none;
-  cursor: pointer;
+.btn-yellow {
+  background: var(--yellow);
+  color: var(--navy);
 }
 
-.category-wrap {
-  max-width: 760px;
-  margin: 7px auto 0;
+.btn-outline {
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--navy);
 }
 
-/* SECCIÓN OFERTAS */
-
-.section {
-  padding: 38px 0 55px;
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 38px 22px 55px;
 }
 
 .section-heading {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: end;
   gap: 15px;
-  margin-bottom: 25px;
+  margin-bottom: 22px;
 }
 
-.section-heading h1 {
+.section-heading h2 {
   color: var(--navy);
-  font-size: clamp(25px, 4vw, 34px);
-  line-height: 1.2;
-  margin: 0;
-  font-weight: 900;
+  font-size: 25px;
+  margin: 0 0 7px;
+  letter-spacing: -.6px;
 }
 
 .section-heading p {
-  margin: 7px 0 0;
+  margin: 0;
   color: var(--muted);
+  font-size: 13px;
 }
 
-.live {
-  background: #d9f8ec;
-  color: #087c55;
-  border-radius: 9px;
-  padding: 8px 13px;
-  font-size: 13px;
-  font-weight: 900;
+.offer-count {
+  color: var(--muted);
+  font-size: 12px;
   white-space: nowrap;
 }
 
-.live::before {
-  content: "";
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #19b77d;
-  margin-right: 7px;
-}
-
-/* TARJETAS */
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  align-items: stretch;
-}
-
-.card {
-  background: white;
+.search-panel {
+  background: var(--white);
   border: 1px solid var(--line);
-  border-radius: 17px;
-  overflow: hidden;
+  border-radius: 15px;
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.search-row {
+  display: grid;
+  grid-template-columns: 1fr 210px;
+  gap: 10px;
+}
+
+.search-input, .category-select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: #fbfcfe;
+  color: var(--text);
+  border-radius: 10px;
+  padding: 14px;
+  outline: none;
+}
+
+.search-input:focus, .category-select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(34,158,217,.12);
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 13px;
+}
+
+.filter-btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: #59677a;
+  border-radius: 30px;
+  padding: 9px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+
+.status-line {
+  min-height: 20px;
+  color: var(--muted);
+  font-size: 12px;
+  margin: 15px 2px;
+}
+
+.offers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.offer-card {
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 3px 13px rgba(26, 44, 73, .045);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(23,36,59,.045);
   transition: transform .2s, box-shadow .2s;
 }
 
-.card:hover {
+.offer-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 9px 25px rgba(26, 44, 73, .10);
+  box-shadow: var(--shadow);
 }
 
-.image-area {
+.offer-image-wrap {
   position: relative;
-  height: 245px;
-  padding: 13px;
-  background: #f0f3f8;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
+  height: 205px;
+  padding: 12px;
+  background: #fff;
 }
 
-.product-image {
+.offer-image {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
+  border-radius: 9px;
 }
 
 .discount-badge {
   position: absolute;
-  top: 13px;
-  left: 13px;
+  top: 18px;
+  left: 18px;
   background: var(--red);
-  color: white;
-  padding: 8px 12px;
-  border-radius: 9px;
-  font-size: 20px;
+  color: #fff;
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 14px;
   font-weight: 900;
-  box-shadow: 0 3px 10px #0002;
+  box-shadow: 0 3px 8px rgba(233,66,73,.2);
 }
 
-.discount-badge.historical-badge {
-  top: 13px;
-  left: 13px;
-  font-size: 15px;
-}
-
-.card-content {
-  padding: 17px;
+.offer-content {
   display: flex;
   flex-direction: column;
   flex: 1;
+  padding: 13px 14px 15px;
 }
 
-.tags {
+.offer-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 11px;
+  gap: 5px;
+  margin-bottom: 10px;
 }
 
 .tag {
   display: inline-block;
-  background: #fff2bc;
-  color: #715500;
-  padding: 5px 9px;
-  border-radius: 6px;
-  font-size: 10px;
+  background: #fff5cc;
+  color: #806000;
+  border-radius: 4px;
+  padding: 4px 7px;
+  font-size: 9px;
   font-weight: 900;
-  letter-spacing: .3px;
+  text-transform: uppercase;
 }
 
-.tag.historical-tag {
-  background: #ffebeb;
-  color: #d32e37;
+.tag-historic {
+  background: #e7f5ff;
+  color: #167caf;
 }
 
-.card h2 {
+.offer-title {
   color: var(--navy);
-  font-size: 17px;
+  font-size: 14px;
   line-height: 1.4;
-  margin: 0 0 13px;
   font-weight: 800;
+  margin: 0 0 10px;
+  min-height: 40px;
 }
 
-.description {
+.offer-description {
   color: var(--muted);
-  font-size: 12px;
-  margin: -5px 0 12px;
-  line-height: 1.5;
+  font-size: 11px;
+  line-height: 1.4;
+  margin: 0 0 10px;
 }
 
-.prices {
+.price-row {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   flex-wrap: wrap;
-  gap: 10px;
-  margin: 3px 0 8px;
+  gap: 8px;
+  margin-top: auto;
+  margin-bottom: 5px;
+}
+
+.current-price {
+  color: var(--navy);
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -.7px;
 }
 
 .old-price {
-  color: #929cac;
-  font-size: 14px;
+  color: #9aa5b3;
+  font-size: 13px;
   text-decoration: line-through;
-}
-
-.price {
-  color: var(--navy);
-  font-size: 27px;
-  font-weight: 900;
 }
 
 .saving {
   color: var(--green);
-  font-size: 13px;
-  font-weight: 700;
-  margin: 0 0 14px;
-}
-
-.offer-btn {
-  display: block;
-  margin-top: auto;
-  padding: 14px 10px;
-  border-radius: 10px;
-  background: var(--yellow);
-  color: #151515;
-  text-align: center;
-  font-weight: 900;
-  font-size: 14px;
-  transition: .2s;
-}
-
-.offer-btn:hover {
-  background: #f1bd00;
-  transform: translateY(-1px);
-}
-
-.empty, .loading {
-  grid-column: 1 / -1;
-  padding: 40px 20px;
-  border: 1px dashed #d2dbe8;
-  border-radius: 15px;
-  background: white;
-  color: var(--muted);
-  text-align: center;
-}
-
-/* TELEGRAM */
-
-.telegram-section {
-  background: var(--navy);
-  color: white;
-  border-radius: 19px;
-  padding: 35px 20px;
-  margin: 10px auto 50px;
-  text-align: center;
-}
-
-.telegram-section h2 {
-  margin: 0 0 9px;
-  font-size: 25px;
-}
-
-.telegram-section p {
-  max-width: 550px;
-  margin: 0 auto 20px;
-  color: #c5d0df;
-}
-
-.telegram-section .telegram-btn {
-  background: var(--blue);
-}
-
-/* PIE */
-
-footer {
-  background: white;
-  border-top: 1px solid var(--line);
-  padding: 27px 10px;
-  text-align: center;
-  color: var(--muted);
   font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 13px;
 }
 
-footer strong {
+.amazon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background: var(--yellow);
   color: var(--navy);
-  font-size: 19px;
+  border-radius: 9px;
+  padding: 12px 9px;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  text-align: center;
+  transition: filter .2s;
 }
 
-footer strong span {
-  color: #ed9d16;
-}
-
-footer p {
-  margin: 8px 0;
-}
-
-/* TABLET */
-
-@media(max-width: 900px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* MÓVIL */
-
-@media(max-width: 580px) {
-  .wrap {
-    width: calc(100% - 24px);
-  }
-
-  .top-notice {
-    font-size: 11px;
-    padding: 8px 12px;
-  }
-
-  .nav {
-    min-height: 72px;
-    gap: 8px;
-  }
-
-  .brand {
-    font-size: 21px;
-    gap: 8px;
-  }
-
-  .brand-icon {
-    width: 39px;
-    height: 39px;
-    font-size: 22px;
-    border-radius: 12px;
-  }
-
-  .telegram-btn {
-    padding: 11px 13px;
-    font-size: 13px;
-  }
-
-  .tools {
-    padding: 14px 0;
-  }
-
-  .search-box input {
-    font-size: 14px;
-    padding: 15px 14px 15px 45px;
-  }
-
-  .filters {
-    gap: 8px;
-    padding-top: 14px;
-  }
-
-  .filter {
-    padding: 10px 14px;
-    font-size: 13px;
-  }
-
-  .section {
-    padding: 28px 0 40px;
-  }
-
-  .section-heading {
-    align-items: flex-start;
-  }
-
-  .section-heading h1 {
-    font-size: 25px;
-  }
-
-  .section-heading p {
-    font-size: 13px;
-  }
-
-  .live {
-    font-size: 11px;
-    padding: 7px 9px;
-  }
-
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .image-area {
-    height: 255px;
-  }
-
-  .card-content {
-    padding: 16px;
-  }
-
-  .card h2 {
-    font-size: 18px;
-  }
-
-  .price {
-    font-size: 29px;
-  }
-
-  .discount-badge {
-    font-size: 21px;
-  }
-
-  .telegram-section {
-    padding: 27px 17px;
-  }
+.amazon-btn:hover {
+  filter: brightness(.96);
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="top-notice">
-    Las compras a través de nuestros enlaces pueden generar una comisión para Ferrium Price. Sin coste extra para ti.
-  </div>
-
-  <div class="wrap nav">
-    <a href="#" class="brand">
-      <span class="brand-icon">⚡</span>
-      <span>Ferrium<em>Price</em></span>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#" class="logo">
+      <span class="logo-icon">F</span>
+      <span>FERRIUM <span>PRICE</span></span>
     </a>
-
-    <a class="telegram-btn"
+    <a class="telegram-top"
        href="https://t.me/chollosferriumprice"
-       target="_blank"
-       rel="noopener">
-      ✈ Alertas
+       target="_blank" rel="noopener">
+      Canal de Telegram ↗
     </a>
   </div>
 </header>
 
-<div class="tools">
-  <div class="wrap">
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Ofertas seleccionadas · Compra con cabeza</div>
+    <h1>Los buenos precios<br>no se <span>escapan.</span></h1>
+    <p>
+      Descubre ofertas, descuentos y oportunidades de compra
+      seleccionadas por Ferrium Price.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-yellow"
+         href="https://t.me/chollosferriumprice"
+         target="_blank" rel="noopener">
+        Ver ofertas en Telegram ↗
+      </a>
+      <a class="btn btn-outline" href="#ofertas">
+        Explorar ofertas
+      </a>
+    </div>
+  </div>
+</section>
 
-    <div class="search-box">
-      <span class="search-icon">⌕</span>
+<main id="ofertas">
+
+  <div class="section-heading">
+    <div>
+      <h2>Últimos chollos</h2>
+      <p>Ofertas publicadas automáticamente desde Ferrium Price.</p>
+    </div>
+    <div class="offer-count" id="offerCount"></div>
+  </div>
+
+  <section class="search-panel">
+    <div class="search-row">
       <input
-        id="buscador"
+        class="search-input"
+        id="searchInput"
         type="search"
-        placeholder="Buscar chollos en Amazon..."
+        placeholder="Buscar productos, marcas u ofertas..."
         aria-label="Buscar ofertas">
-    </div>
 
-    <div class="filters">
-      <button class="filter active" data-filter="all">Todos</button>
-      <button class="filter" data-filter="50">🔥 Chollazos (+50%)</button>
-      <button class="filter" data-filter="30">⚡ Descuentos (+30%)</button>
-      <button class="filter" data-filter="historical">🚨 Mínimos históricos</button>
-    </div>
-
-    <div class="category-wrap">
-      <select class="category-select" id="categoria">
-        <option value="all">Todas las categorías</option>
+      <select
+        class="category-select"
+        id="categorySelect"
+        aria-label="Filtrar por categoría">
+        <option value="todas">Todas las categorías</option>
       </select>
     </div>
 
+    <div class="filters">
+      <button class="filter-btn active" data-filter="todos">Todos</button>
+      <button class="filter-btn" data-filter="50">Chollazos +50%</button>
+      <button class="filter-btn" data-filter="30">Descuentos +30%</button>
+      <button class="filter-btn" data-filter="historico">Mínimos históricos</button>
+    </div>
+  </section>
+
+  <div class="status-line" id="statusLine">
+    Cargando las últimas ofertas...
   </div>
-</div>
 
-<main>
-
-  <section class="section wrap" id="ofertas">
-
-    <div class="section-heading">
-      <div>
-        <h1>Últimos chollos detectados</h1>
-        <p id="search-info">Cargando ofertas...</p>
-      </div>
-
-      <div class="live">En vivo</div>
-    </div>
-
-    <div class="grid" id="ofertas-grid" aria-live="polite">
-      <div class="loading">
-        ⚡ Buscando las mejores oportunidades...
-      </div>
-    </div>
-
-  </section>
-
-  <section class="wrap">
-    <div class="telegram-section">
-      <h2>⚡ No te pierdas ningún chollo</h2>
-
-      <p>
-        Únete a Ferrium Price en Telegram y recibe nuestras
-        oportunidades directamente en tu móvil.
-      </p>
-
-      <a class="telegram-btn"
-         href="https://t.me/chollosferriumprice"
-         target="_blank"
-         rel="noopener">
-        ✈ ENTRAR AL CANAL DE TELEGRAM
-      </a>
-    </div>
-  </section>
+  <section class="offers-grid" id="offersGrid"></section>
 
 </main>
 
-<footer>
-  <div class="wrap">
-    <strong>Ferrium<span>Price</span></strong>
-
-    <p>Cazamos oportunidades para ahorrar de verdad.</p>
-
-    <p>
-      Como participante del Programa de Afiliados de Amazon,
-      Ferrium Price puede obtener ingresos por compras que
-      cumplan los requisitos aplicables.
+<section style="background:#17243b;color:white;padding:38px 22px;text-align:center">
+  <div style="max-width:850px;margin:auto">
+    <h2 style="margin:0 0 10px;font-size:25px">
+      No te pierdas ningún chollo
+    </h2>
+    <p style="color:#cbd5e1;line-height:1.6;font-size:14px">
+      Únete al canal de Ferrium Price y recibe las ofertas
+      seleccionadas directamente en Telegram.
     </p>
-
-    <p>
-      Los precios y la disponibilidad pueden cambiar.
-      Comprueba siempre las condiciones en la tienda.
-    </p>
+    <a class="btn btn-yellow"
+       href="https://t.me/chollosferriumprice"
+       target="_blank" rel="noopener">
+      Entrar en Telegram ↗
+    </a>
   </div>
+</section>
+
+<footer style="padding:22px;text-align:center;color:#8793a4;font-size:11px">
+  © 2026 Ferrium Price · Ofertas seleccionadas para comprar con cabeza.
 </footer>
 
 <script>
-"use strict";
 
-/* API ACTUAL DE FERRIUM PRICE */
-
-const API_URL =
-"https://ferrium-ofertas-api.pablo-ferrer-corral.workers.dev/ofertas";
-
-const grid = document.getElementById("ofertas-grid");
-const buscador = document.getElementById("buscador");
-const searchInfo = document.getElementById("search-info");
-const categoria = document.getElementById("categoria");
-const filterButtons = document.querySelectorAll(".filter");
+const API_URL = "https://ferrium-ofertas-api.pablo-ferrer-corral.workers.dev/ofertas";
+const AMAZON_TAG = "ferrium.price-21";
 
 let todasLasOfertas = [];
-let filtroActual = "all";
+let filtroActual = "todos";
 
-/* SEGURIDAD DE TEXTO */
+const grid = document.getElementById("offersGrid");
+const buscador = document.getElementById("searchInput");
+const selectorCategoria = document.getElementById("categorySelect");
+const estado = document.getElementById("statusLine");
+const contador = document.getElementById("offerCount");
 
 function escapar(valor) {
-  return String(valor ?? "").replace(/[&<>"']/g, c => ({
+  return String(valor ?? "").replace(/[&<>"']/g, caracter => ({
     "&": "&amp;",
     "<": "&lt;",
     ">": "&gt;",
     '"': "&quot;",
-    "'": "&#39;"
-  })[c]);
+    "'": "&#039;"
+  })[caracter]);
 }
 
-/* CONVERSIÓN DE NÚMEROS */
+function obtenerValor(objeto, campos) {
+  for (const campo of campos) {
+    if (objeto[campo] !== undefined &&
+        objeto[campo] !== null &&
+        objeto[campo] !== "") {
+      return objeto[campo];
+    }
+  }
+  return "";
+}
 
-function numero(valor) {
-  if (valor === null || valor === undefined || valor === "") {
-    return null;
+function numeroPrecio(valor) {
+  if (typeof valor === "number") return valor;
+
+  if (!valor) return 0;
+
+  let texto = String(valor)
+    .replace(/[^\d,.-]/g, "")
+    .trim();
+
+  if (!texto) return 0;
+
+  if (texto.includes(",") && texto.includes(".")) {
+    texto = texto.replace(/\./g, "").replace(",", ".");
+  } else if (texto.includes(",")) {
+    texto = texto.replace(",", ".");
   }
 
-  let limpio = String(valor)
-    .replace(/[^\d,.-]/g, "");
-
-  if (limpio.includes(",")) {
-    limpio = limpio.replace(/\./g, "").replace(",", ".");
-  }
-
-  const resultado = Number(limpio);
-
-  return Number.isFinite(resultado) ? resultado : null;
+  const numero = parseFloat(texto);
+  return Number.isFinite(numero) ? numero : 0;
 }
 
-function dinero(valor) {
-  return valor.toLocaleString("es-ES", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  }) + " €";
+function formatoPrecio(valor) {
+  if (!valor) return "";
+
+  return new Intl.NumberFormat("es-ES", {
+    style: "currency",
+    currency: "EUR"
+  }).format(valor);
 }
 
-function esHistorico(valor) {
-  return valor === true ||
-    valor === 1 ||
-    String(valor).toLowerCase() === "true";
-}
+function obtenerCategoria(texto) {
+  const t = texto.toLowerCase();
 
-function obtenerDescuento(oferta) {
-  let descuento = numero(oferta.descuento);
-
-  const actual = numero(oferta.precio);
-  const anterior = numero(oferta.precio_original);
-
-  if (descuento !== null) {
-    return Math.abs(descuento);
-  }
-
-  if (anterior > 0 && actual !== null && actual >= 0) {
-    return Math.round(
-      ((anterior - actual) / anterior) * 100
-    );
-  }
-
-  return 0;
-}
-
-/* CATEGORÍAS AUTOMÁTICAS */
-
-function obtenerCategoria(oferta) {
-  const texto = (
-    (oferta.titulo || "") + " " +
-    (oferta.descripcion || "")
-  ).toLowerCase();
-
-  if (/móvil|smartphone|iphone|samsung galaxy|tablet|ipad/.test(texto))
+  if (/movil|smartphone|tablet|ordenador|portatil|portátil|pc|monitor|teclado|raton|ratón|auricular|bluetooth|wifi|proyector|informatica|informática/.test(t)) {
     return "Tecnología";
+  }
 
-  if (/portátil|ordenador|pc|monitor|teclado|ratón|impresora/.test(texto))
-    return "Informática";
+  if (/cocina|cafetera|freidora|sarten|sartén|olla|aspirador|limpieza|lavadora|plancha/.test(t)) {
+    return "Hogar y cocina";
+  }
 
-  if (/televisor|televisión|proyector|auricular|altavoz|bluetooth|wifi|cámara/.test(texto))
-    return "Electrónica";
-
-  if (/cafetera|freidora|aspirador|batidora|microondas|lavadora|cocina/.test(texto))
-    return "Hogar";
-
-  if (/chaqueta|camiseta|pantalón|zapatilla|zapato|vestido|tommy hilfiger|ropa/.test(texto))
-    return "Moda";
-
-  if (/perfume|crema|maquillaje|champú|desodorante|cosmética/.test(texto))
-    return "Belleza";
-
-  if (/juguete|puzzle|lego|muñeca|juego|figura/.test(texto))
+  if (/juguete|puzzle|puzle|muñeca|lego|juego|figura/.test(t)) {
     return "Juguetes";
+  }
 
-  if (/perro|gato|mascota/.test(texto))
-    return "Mascotas";
+  if (/crema|maquillaje|perfume|champu|champú|cosmetica|cosmética|belleza|afeitado/.test(t)) {
+    return "Belleza";
+  }
 
-  if (/herramienta|taladro|destornillador|bricolaje/.test(texto))
-    return "Herramientas";
+  if (/deporte|fitness|bicicleta|gimnasio|running|correr/.test(t)) {
+    return "Deporte";
+  }
+
+  if (/arbol de navidad|árbol de navidad|decoracion|decoración|jardin|jardín|mueble|lampara|lámpara/.test(t)) {
+    return "Hogar y decoración";
+  }
 
   return "Otros";
 }
 
-/* GENERAR FILTRO DE CATEGORÍAS */
+function esHistorico(oferta) {
+  const texto = [
+    oferta.descripcion,
+    oferta.etiqueta,
+    oferta.tipo,
+    oferta.badge
+  ].join(" ").toLowerCase();
 
-function actualizarCategorias() {
+  return texto.includes("histórico") ||
+         texto.includes("historico") ||
+         texto.includes("mínimo histórico") ||
+         texto.includes("minimo historico");
+}
+
+function prepararOferta(oferta) {
+  const titulo = obtenerValor(oferta, [
+    "titulo", "title", "nombre", "name"
+  ]);
+
+  const descripcion = obtenerValor(oferta, [
+    "descripcion", "description"
+  ]);
+
+  const imagen = obtenerValor(oferta, [
+    "imagen", "image", "img"
+  ]);
+
+  const precio = numeroPrecio(obtenerValor(oferta, [
+    "precio", "precio_actual", "price", "current_price"
+  ]));
+
+  const precioAnterior = numeroPrecio(obtenerValor(oferta, [
+    "precio_anterior", "precio_original",
+    "old_price", "original_price", "antes"
+  ]));
+
+  let descuento = numeroPrecio(obtenerValor(oferta, [
+    "descuento", "discount", "porcentaje"
+  ]));
+
+  if (descuento > 0 && descuento <= 1) {
+    descuento = descuento * 100;
+  }
+
+  if (!descuento && precio > 0 && precioAnterior > precio) {
+    descuento = Math.round(
+      (1 - precio / precioAnterior) * 100
+    );
+  }
+
+  const asin = obtenerValor(oferta, ["asin", "ASIN"]);
+
+  let enlace = obtenerValor(oferta, [
+    "url", "enlace", "link", "amazon_url",
+    "affiliate_url", "url_afiliado"
+  ]);
+
+  if (!enlace && asin) {
+    enlace = `https://www.amazon.es/dp/${encodeURIComponent(asin)}?tag=${AMAZON_TAG}`;
+  }
+
+  if (enlace && enlace.includes("amazon.") &&
+      !enlace.includes("tag=")) {
+    const separador = enlace.includes("?") ? "&" : "?";
+    enlace += `${separador}tag=${AMAZON_TAG}`;
+  }
+
+  const textoBusqueda = `${titulo} ${descripcion}`;
+  const categoria = obtenerCategoria(textoBusqueda);
+
+  return {
+    titulo: titulo || "Oferta disponible",
+    descripcion,
+    imagen,
+    precio,
+    precioAnterior,
+    descuento: Math.round(descuento),
+    asin,
+    enlace: enlace || "https://www.amazon.es/",
+    categoria,
+    historico: esHistorico(oferta)
+  };
+}
+
+function pintarCategorias() {
   const categorias = [...new Set(
-    todasLasOfertas.map(obtenerCategoria)
+    todasLasOfertas.map(o => o.categoria)
   )].sort();
 
-  categoria.innerHTML =
-    '<option value="all">Todas las categorías</option>' +
-    categorias.map(c =>
-      '<option value="' + escapar(c) + '">' +
-      escapar(c) + '</option>'
+  selectorCategoria.innerHTML =
+    '<option value="todas">Todas las categorías</option>' +
+    categorias.map(categoria =>
+      `<option value="${escapar(categoria)}">${escapar(categoria)}</option>`
     ).join("");
 }
 
-/* CREAR TARJETA */
+function crearTarjeta(oferta) {
+  const precio = oferta.precio
+    ? formatoPrecio(oferta.precio)
+    : "Ver oferta";
 
-function tarjeta(oferta) {
-  const titulo = escapar(
-    oferta.titulo || "Oferta Ferrium Price"
-  );
+  const precioAnterior = oferta.precioAnterior
+    ? formatoPrecio(oferta.precioAnterior)
+    : "";
 
-  const descripcion = escapar(
-    oferta.descripcion || ""
-  );
+  const descuento = oferta.descuento > 0
+    ? `<span class="discount-badge">-${oferta.descuento}%</span>`
+    : "";
 
-  const imagenValida =
-    /^https?:\/\//i.test(oferta.imagen || "");
+  const ahorro = oferta.precio > 0 &&
+                 oferta.precioAnterior > oferta.precio
+    ? `<div class="saving">Ahorras ${formatoPrecio(oferta.precioAnterior - oferta.precio)}</div>`
+    : `<div class="saving">${oferta.descuento > 0 ? `-${oferta.descuento}% de descuento` : "&nbsp;"}</div>`;
 
-  const enlaceValido =
-    /^https:\/\//i.test(oferta.enlace || "");
-
-  const enlace = enlaceValido
-    ? escapar(oferta.enlace)
-    : "#";
-
-  const actual = numero(oferta.precio);
-  const anterior = numero(oferta.precio_original);
-  const descuento = obtenerDescuento(oferta);
-
-  const ahorro =
-    anterior !== null && actual !== null
-      ? anterior - actual
-      : null;
-
-  const historico = esHistorico(oferta.historico);
-
-  const imagen = imagenValida
-    ? `
-      <div class="image-area">
-        <img
-          class="product-image"
-          src="${escapar(oferta.imagen)}"
-          alt="${titulo}"
-          loading="lazy">
-
-        ${descuento > 0
-          ? `<div class="discount-badge ${historico ? "historical-badge" : ""}">
-              -${Math.round(descuento)}%${historico ? " · MÍNIMO" : ""}
-             </div>`
-          : ""}
-      </div>
-    `
-    : `
-      <div class="image-area">
-        <div style="font-size:55px">⚡</div>
-        ${descuento > 0
-          ? `<div class="discount-badge">-${Math.round(descuento)}%</div>`
-          : ""}
-      </div>
-    `;
-
-  const precios = `
-    <div class="prices">
-      ${anterior !== null && anterior > 0
-        ? `<span class="old-price">${dinero(anterior)}</span>`
-        : ""}
-
-      ${actual !== null
-        ? `<span class="price">${dinero(actual)}</span>`
-        : ""}
-    </div>
-  `;
-
-  const ahorroHTML =
-    ahorro !== null && ahorro > 0
-      ? `<div class="saving">Ahorras ${dinero(ahorro)}</div>`
-      : "";
+  const imagen = oferta.imagen
+    ? escapar(oferta.imagen)
+    : "";
 
   return `
-    <article class="card">
+    <article class="offer-card">
+      <div class="offer-image-wrap">
+        ${descuento}
+        <img
+          class="offer-image"
+          src="${imagen}"
+          alt="${escapar(oferta.titulo)}"
+          loading="lazy"
+          onerror="this.style.display='none'">
+      </div>
 
-      ${imagen}
-
-      <div class="card-content">
-
-        <div class="tags">
-          <span class="tag">AMAZON</span>
-
-          ${historico
-            ? '<span class="tag historical-tag">🚨 MÍNIMO HISTÓRICO</span>'
-            : ""}
+      <div class="offer-content">
+        <div class="offer-tags">
+          <span class="tag">Amazon</span>
+          ${oferta.historico
+            ? '<span class="tag tag-historic">Mínimo histórico</span>'
+            : ''}
+          <span class="tag">${escapar(oferta.categoria)}</span>
         </div>
 
-        <h2>${titulo}</h2>
+        <h3 class="offer-title">${escapar(oferta.titulo)}</h3>
 
-        ${descripcion
-          ? `<p class="description">${descripcion}</p>`
-          : ""}
+        ${oferta.descripcion
+          ? `<p class="offer-description">${escapar(oferta.descripcion)}</p>`
+          : ''}
 
-        ${precios}
+        <div class="price-row">
+          <span class="current-price">${precio}</span>
+          ${precioAnterior
+            ? `<span class="old-price">${precioAnterior}</span>`
+            : ''}
+        </div>
 
-        ${descuento > 0
-          ? `<div class="saving">-${Math.round(descuento)}% de descuento</div>`
-          : ""}
+        ${ahorro}
 
-        ${ahorroHTML}
-
-        <a class="offer-btn"
-           href="${enlace}"
+        <a class="amazon-btn"
+           href="${escapar(oferta.enlace)}"
            target="_blank"
-           rel="sponsored nofollow noopener">
-          VER OFERTA EN AMAZON ↗
+           rel="noopener noreferrer sponsored">
+          Ver oferta en Amazon ↗
         </a>
-
       </div>
     </article>
   `;
 }
 
-/* APLICAR BÚSQUEDA Y FILTROS */
+function aplicarFiltros() {
+  const busqueda = buscador.value.toLowerCase().trim();
+  const categoria = selectorCategoria.value;
 
-function pintarOfertas() {
-  const busqueda = buscador.value.trim().toLowerCase();
-  const categoriaSeleccionada = categoria.value;
+  let ofertas = todasLasOfertas.filter(oferta => {
+    const coincideTexto =
+      `${oferta.titulo} ${oferta.descripcion} ${oferta.categoria}`
+      .toLowerCase()
+      .includes(busqueda);
 
-  const filtradas = todasLasOfertas.filter(oferta => {
-
-    const texto = (
-      (oferta.titulo || "") + " " +
-      (oferta.descripcion || "")
-    ).toLowerCase();
-
-    const coincideBusqueda = texto.includes(busqueda);
-
-    const descuento = obtenerDescuento(oferta);
+    const coincideCategoria =
+      categoria === "todas" || oferta.categoria === categoria;
 
     let coincideFiltro = true;
 
     if (filtroActual === "50") {
-      coincideFiltro = descuento >= 50;
+      coincideFiltro = oferta.descuento >= 50;
+    } else if (filtroActual === "30") {
+      coincideFiltro = oferta.descuento >= 30;
+    } else if (filtroActual === "historico") {
+      coincideFiltro = oferta.historico;
     }
 
-    if (filtroActual === "30") {
-      coincideFiltro = descuento >= 30;
-    }
-
-    if (filtroActual === "historical") {
-      coincideFiltro = esHistorico(oferta.historico);
-    }
-
-    const coincideCategoria =
-      categoriaSeleccionada === "all" ||
-      obtenerCategoria(oferta) === categoriaSeleccionada;
-
-    return coincideBusqueda &&
-      coincideFiltro &&
-      coincideCategoria;
+    return coincideTexto && coincideCategoria && coincideFiltro;
   });
 
-  searchInfo.textContent =
-    "Mostrando " + filtradas.length +
-    (filtradas.length === 1 ? " oferta" : " ofertas");
+  grid.innerHTML = ofertas.map(crearTarjeta).join("");
 
-  if (!filtradas.length) {
+  contador.textContent =
+    `${ofertas.length} ${ofertas.length === 1 ? "oferta" : "ofertas"}`;
+
+  if (ofertas.length === 0) {
     grid.innerHTML = `
-      <div class="empty">
-        <div style="font-size:35px;margin-bottom:10px">🔎</div>
-        <strong>No encontramos ofertas.</strong>
-        <p>Prueba con otra búsqueda o cambia los filtros.</p>
+      <div style="grid-column:1/-1;background:white;padding:30px;border-radius:12px;text-align:center;color:#78869a">
+        No hay ofertas que coincidan con tu búsqueda.
       </div>
     `;
-    return;
   }
-
-  grid.innerHTML = filtradas.map(tarjeta).join("");
 }
 
-/* BOTONES DE FILTRO */
-
-filterButtons.forEach(button => {
-  button.addEventListener("click", () => {
-    filterButtons.forEach(b => b.classList.remove("active"));
-
-    button.classList.add("active");
-
-    filtroActual = button.dataset.filter;
-
-    pintarOfertas();
-  });
-});
-
-buscador.addEventListener("input", pintarOfertas);
-categoria.addEventListener("change", pintarOfertas);
-
-/* CARGAR OFERTAS */
-
 async function cargarOfertas() {
+  estado.textContent = "Actualizando ofertas...";
+
   try {
     const respuesta = await fetch(API_URL, {
       cache: "no-store"
     });
 
     if (!respuesta.ok) {
-      throw new Error("HTTP " + respuesta.status);
+      throw new Error(`Error HTTP ${respuesta.status}`);
     }
 
     const datos = await respuesta.json();
 
-    todasLasOfertas = Array.isArray(datos.ofertas)
-      ? datos.ofertas
-      : [];
+    const ofertas = Array.isArray(datos)
+      ? datos
+      : (datos.ofertas || datos.offers || []);
 
-    actualizarCategorias();
-    pintarOfertas();
+    if (!Array.isArray(ofertas)) {
+      throw new Error("La respuesta de la API no contiene una lista de ofertas.");
+    }
 
-  } catch(error) {
-    console.error("FERRIUM_WEB_ERROR:", error);
+    todasLasOfertas = ofertas
+      .map(prepararOferta)
+      .filter(oferta => oferta.titulo);
 
-    searchInfo.textContent =
-      "No se pudieron actualizar las ofertas.";
+    pintarCategorias();
+    aplicarFiltros();
 
-    grid.innerHTML = `
-      <div class="empty">
-        <div style="font-size:35px">⚡</div>
-        <strong>Estamos actualizando nuestras ofertas.</strong>
-        <p>Puedes consultar las últimas novedades en Telegram.</p>
-        <a class="telegram-btn"
-           href="https://t.me/chollosferriumprice"
-           target="_blank"
-           rel="noopener">
-          ENTRAR A TELEGRAM ↗
-        </a>
-      </div>
-    `;
+    estado.textContent =
+      `Ofertas actualizadas correctamente · ${new Date().toLocaleTimeString("es-ES", {
+        hour: "2-digit",
+        minute: "2-digit"
+      })}`;
+
+  } catch (error) {
+    console.error("Error cargando ofertas:", error);
+
+    if (todasLasOfertas.length === 0) {
+      estado.textContent =
+        "No se han podido cargar las ofertas. Inténtalo de nuevo más tarde.";
+    } else {
+      estado.textContent =
+        "No se ha podido actualizar. Mostrando las últimas ofertas cargadas.";
+    }
   }
 }
 
-/* ACTUALIZACIÓN AUTOMÁTICA */
+buscador.addEventListener("input", aplicarFiltros);
+selectorCategoria.addEventListener("change", aplicarFiltros);
+
+document.querySelectorAll(".filter-btn").forEach(boton => {
+  boton.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn").forEach(b =>
+      b.classList.remove("active")
+    );
+
+    boton.classList.add("active");
+    filtroActual = boton.dataset.filter;
+    aplicarFiltros();
+  });
+});
+
+/* CARGA INICIAL Y ACTUALIZACIÓN AUTOMÁTICA */
 
 cargarOfertas();
 
