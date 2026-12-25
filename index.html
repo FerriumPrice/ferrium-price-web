@@ -513,15 +513,26 @@ const toNum = v => {
 
 const fmtEur = v => new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(v);
 
-const catFromText = txt => {
-  const t = txt.toLowerCase();
-  if (/cafetera|freidora|cocina|olla|sarten|sartén|aspirador|plancha|hogar/.test(t)) return "Hogar y cocina";
-  if (/movil|móvil|tablet|portatil|portátil|pc|monitor|auricular|wifi|proyector/.test(t)) return "Tecnología";
-  if (/juguete|puzzle|puzle|lego|juego/.test(t)) return "Juguetes";
-  if (/crema|perfume|belleza|maquillaje|champu|champú/.test(t)) return "Belleza";
-  if (/deporte|fitness|running|padel|pádel/.test(t)) return "Deporte";
+const catFromText = (txt, apiCat = "") => {
+  const raw = String(apiCat || "").trim();
+  if (raw && !/general|sin categor[íi]a|ofertas/i.test(raw)) return raw;
+
+  const t = String(txt || "").toLowerCase();
+  if (/\b(loción|locion|sérum|serum|crema|ácido hialurónico|acido hialuronico|cosmética|cosmetica|maquillaje|perfume|champú|champu|limpiador|facial|piel|anua|spf|protector solar)\b/.test(t)) return "Belleza";
+  if (/\b(cafetera|freidora|cocina|olla|sartén|sarten|aspirador|plancha|hogar|tazas|jarra|colchón|colchon|almohada)\b/.test(t)) return "Hogar y cocina";
+  if (/\b(móvil|movil|smartphone|tablet|portátil|portatil|ordenador|pc|monitor|auriculares|bluetooth|wifi|proyector|ssd|usb|cargador|tv|televisor)\b/.test(t)) return "Tecnología";
+  if (/\b(juguete|puzzle|puzle|lego|juego|figura|muñeca|construcción|construccion)\b/.test(t)) return "Juguetes";
+  if (/\b(deporte|fitness|bicicleta|gimnasio|running|pádel|padel|zapatillas|camiseta|jeans|vaqueros)\b/.test(t)) return "Moda y deporte";
   return "Ofertas";
 };
+
+function limpiarTexto(txt) {
+  return String(txt || "")
+    .replace(/!?\s*Selecciona\s*[«"]?Suscríbete y ahorra[»"]?\s*>\s*Paga\s*>\s*Cancela la suscripción después de recibirlo/gi, "")
+    .replace(/\bver oferta\b/gi, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
 
 function addTag(url) {
   try {
@@ -532,15 +543,16 @@ function addTag(url) {
 }
 
 function prep(o) {
-  const titulo = pick(o, ["titulo","title","nombre","name"]) || "Oferta en Amazon";
-  const descripcion = pick(o, ["descripcion","description","subtitulo","resumen"]);
-  const imagen = pick(o, ["imagen","image","img"]);
-  const precio = toNum(pick(o, ["precio","precio_actual","price","current_price"]));
-  const precioAnt = toNum(pick(o, ["precio_anterior","precio_original","old_price","antes"]));
-  const ahorroApi = toNum(pick(o, ["ahorro","ahorras","savings"]));
-  const cupon = String(pick(o, ["cupon","cupón","coupon","codigo"]) || "").trim();
+  const catApi = pick(o, ["categoria", "categoría", "category", "departamento", "seccion", "sección"]);
+  const titulo = limpiarTexto(pick(o, ["titulo", "title", "nombre", "name"])) || "Oferta en Amazon";
+  const descripcion = limpiarTexto(pick(o, ["descripcion", "description", "subtitulo", "resumen"]));
+  const imagen = pick(o, ["imagen", "image", "img"]);
+  const precio = toNum(pick(o, ["precio", "precio_actual", "price", "current_price"]));
+  const precioAnt = toNum(pick(o, ["precio_anterior", "precio_original", "old_price", "antes"]));
+  const ahorroApi = toNum(pick(o, ["ahorro", "ahorras", "savings"]));
+  const cupon = String(pick(o, ["cupon", "cupón", "coupon", "codigo"]) || "").trim();
 
-  let dto = toNum(pick(o, ["descuento","discount","porcentaje"]));
+  let dto = toNum(pick(o, ["descuento", "discount", "porcentaje"]));
   if (dto > 0 && dto <= 1) dto *= 100;
   if (!dto && precio > 0 && precioAnt > precio) dto = Math.round((1 - precio / precioAnt) * 100);
 
@@ -549,8 +561,8 @@ function prep(o) {
   else if (ahorroApi > 0) ahorro = ahorroApi;
   else if (precio > 0 && dto > 0 && dto < 100) ahorro = (precio * dto) / (100 - dto);
 
-  const asin = pick(o, ["asin","ASIN"]);
-  let url = pick(o, ["url","enlace","link","amazon_url","affiliate_url"]);
+  const asin = pick(o, ["asin", "ASIN"]);
+  let url = pick(o, ["url", "enlace", "link", "amazon_url", "affiliate_url"]);
   if (!url && asin) url = `https://www.amazon.es/dp/${encodeURIComponent(asin)}?tag=${AMAZON_TAG}`;
   else url = addTag(url || "https://www.amazon.es/");
 
@@ -560,7 +572,7 @@ function prep(o) {
   return {
     titulo, descripcion, imagen, precio, precioAnt, ahorro,
     dto: Math.round(dto), cupon, url,
-    categoria: catFromText(`${titulo} ${descripcion}`),
+    categoria: catFromText(`${titulo} ${descripcion}`, catApi),
     historico
   };
 }
